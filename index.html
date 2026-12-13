@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CoGrow: Agentic Co-Evolution for Mastering Long-Horizon Tasks</title>
+  <meta name="description" content="CoGrow uses execution feedback to evolve a planner’s skill tree and train its controllers together. Explore the paper and six demonstrations in Minecraft, Craftax and RoboCasa.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="CoGrow: Agentic Co-Evolution for Mastering Long-Horizon Tasks">
+  <meta property="og:description" content="See how a planner and its controllers learn from the same execution failures in Minecraft, Craftax and RoboCasa.">
+  <meta property="og:image" content="https://pku-value-lab.github.io/CoGrow-homepage/assets/landscape.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pku-value-lab.github.io/CoGrow-homepage/">
+  <meta name="citation_title" content="CoGrow: Agentic Co-Evolution for Mastering Long-Horizon Tasks">
+  <meta name="citation_author" content="He, Kaichen">
+  <meta name="citation_author" content="Cao, Siyuan">
+  <meta name="citation_author" content="Wang, Zihao">
+  <meta name="citation_author" content="Liang, Yitao">
+  <meta name="citation_author" content="Zheng, Zilong">
+  <meta name="citation_author" content="Zhong, Yiwu">
+  <meta name="citation_publication_date" content="2026/12">
+  <meta name="citation_pdf_url" content="https://pku-value-lab.github.io/CoGrow-homepage/CoGrow.pdf">
+  <link rel="canonical" href="https://pku-value-lab.github.io/CoGrow-homepage/">
+  <link rel="icon" href="assets/sprout.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="assets/dm-sans.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/landscape.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+  <header>
+    <nav class="shell" aria-label="Main navigation">
+      <a href="#top" class="brand"><img src="assets/sprout.svg" width="35" height="35" alt="">CoGrow</a>
+      <div class="links">
+        <a href="#video">Video</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#citation">Citation</a>
+      </div>
+      <a class="lab" href="https://github.com/PKU-VaLuE-Lab" target="_blank" rel="noopener">
+        <svg class="github" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.17 0 0 1.01-.32 3.3 1.23a11.56 11.56 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.12 3.17.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.3c0 .32.22.7.82.58A12 12 0 0 0 12 .5Z"/></svg>
+        PKU VaLuE Lab
+      </a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="intro">
+        <h1 id="title"><span class="wordmark">Co<span>Grow</span></span><span class="subtitle">Agentic Co-Evolution for Mastering <span class="keep">Long-Horizon Tasks</span></span></h1>
+        <div class="authors">
+          <span>Kaichen He<sup>1</sup></span><span>Siyuan Cao<sup>1</sup></span><span>Zihao Wang<sup>1</sup></span>
+          <span>Yitao Liang<sup>1</sup></span><span>Zilong Zheng<sup>2</sup></span><span>Yiwu Zhong<sup>1</sup></span>
+        </div>
+        <div class="institutes">
+          <p><sup>1</sup> School of Intelligence Science and Technology, State Key Laboratory of General AI, PKU</p>
+          <p><sup>2</sup> Beijing Institute for General Artificial Intelligence, China</p>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="CoGrow.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6"/></svg>Paper
+          </a>
+          <a class="button" id="watch" href="#video">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 4.6c0-1.25 1.25-1.9 2.32-1.27l12 7.4c1.02.64 1.02 1.9 0 2.54l-12 7.4c-1.07.63-2.32-.02-2.32-1.27z" fill="currentColor" stroke="none"/></svg>Watch video
+          </a>
+          <a class="button" href="#citation">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h7V5H3v7Zm0 0v2q0 4 5 5M14 12h7V5h-7v7Zm0 0v2q0 4 5 5"/></svg>BibTeX
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell film" id="video" aria-labelledby="video-title">
+      <div class="screen">
+        <video id="player" width="1920" height="1080" controls playsinline preload="none" poster="assets/video-poster.jpg" aria-label="CoGrow paper presentation and six demonstrations">
+          <source src="CoGrow.mp4" type="video/mp4">
+          <track kind="captions" src="assets/captions.vtt" srclang="en" label="English">
+          <a href="CoGrow.mp4">Download the video</a>
+        </video>
+        <button type="button" id="play" aria-label="Play the CoGrow video" hidden>
+          <span class="play-circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.95c0-1.35 1.4-2.1 2.5-1.35l12.2 8.05q1.55 1.35 0 2.7L8.5 21.4C7.4 22.15 6 21.4 6 20.05Z" fill="currentColor" stroke="none"/></svg></span>
+          <span class="duration">5:00</span>
+        </button>
+      </div>
+      <div class="guide">
+        <h2 id="video-title">CoGrow in action</h2>
+        <p>CoGrow uses execution feedback to improve both the planner’s skill tree and the controllers that carry out each skill.</p>
+        <div id="chapters" aria-label="Video chapters">
+          <button data-start="0" aria-current="true"><span class="marker"></span>Overview<span>0:00</span></button>
+          <button data-start="71.4"><span class="marker"></span>Method &amp; results<span>1:11</span></button>
+          <button data-start="137.8"><span class="marker"></span>Craftax<span>2:18</span></button>
+          <button data-start="202"><span class="marker"></span>RoboCasa<span>3:22</span></button>
+          <button data-start="250.7"><span class="marker"></span>Minecraft<span>4:11</span></button>
+        </div>
+      </div>
+      <div class="film-notes">
+        <details>
+          <summary>About the rollouts</summary>
+          <p>The six examples show how task procedures change. In Minecraft, we evaluated each skill tree with a frozen STEVE-1 controller from matched starting conditions. We aligned each revision to its training frame in a separate PPO run.</p>
+        </details>
+        <a href="CoGrow.mp4" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>Download video</a>
+      </div>
+    </section>
+
+    <section id="method" class="tint" aria-labelledby="method-title">
+      <div class="shell section">
+        <h2 id="method-title">How the planner and controller co-evolve</h2>
+        <p class="lead">A robot-use agent may know where a mug belongs and still fail to grasp it. Repeated failures show the controller what to practice and the planner when to revise the procedure.</p>
+        <div class="method-grid">
+          <div class="method-text">
+            <div class="switch" aria-label="Method illustrations">
+              <button data-figure="overview" aria-pressed="true">Overview</button>
+              <button data-figure="method" aria-pressed="false">Skill tree edits</button>
+            </div>
+            <div id="overview-text">
+              <h3>Find the bottleneck</h3>
+              <p>The planner organizes skills in an executable tree. Each controller turns an instruction and its observations into actions. Full-task attempts reveal where progress repeatedly stops.</p>
+              <h3>Train the controller</h3>
+              <p>Online reinforcement learning with PPO lets the struggling controller practice from states the agent actually reaches.</p>
+              <h3>Revise the plan</h3>
+              <p>When progress stalls, the planner revises the tree. Controllers learn the revised skills, and fresh attempts test the new planner and controllers together.</p>
+            </div>
+            <div id="method-text" hidden>
+              <h3>One goal, two skills</h3>
+              <p>To store a mug, the agent first opens the cabinet. If it keeps failing at “put the mug inside,” the planner can split that skill into grasping the mug and placing it on the shelf.</p>
+              <h3>Choose how to proceed</h3>
+              <p><strong>Keep</strong> retains the skill. <strong>SeqAnd</strong> runs all child skills in order. <strong>Xor</strong> selects one branch based on the current situation.</p>
+              <h3>Test the change</h3>
+              <p>After adapting the affected controllers, CoGrow compares both agents on the full task from matched starting states.</p>
+            </div>
+          </div>
+          <figure>
+            <a id="enlarge" href="assets/overview.png" aria-label="Enlarge the method illustration">
+              <img id="figure" src="assets/overview.png" loading="lazy" alt="An executable planner sends instructions to a controller. Bottleneck feedback guides revisions to both the procedure and the policy." width="1800" height="1060">
+              <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span>
+            </a>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell section" id="results" aria-labelledby="results-title">
+      <h2 id="results-title">Results across three environments</h2>
+      <p class="lead">We compare CoGrow with the strongest baseline in each environment. Minecraft and Craftax report evaluation success. RoboCasa reports final training success in simulated kitchens.</p>
+      <table>
+        <thead><tr><th>Environment</th><th>Best baseline</th><th>CoGrow</th><th>Relative gain</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Minecraft<small>30 item-acquisition tasks</small></th><td>53.6%<small>MineEvolve</small></td><td>58.6%</td><td>+9.3%</td></tr>
+          <tr><th scope="row">Craftax<small>4 goals learned from scratch</small></th><td>22.68%<small>PPO-RNN</small></td><td>40.13%</td><td>+76.9%</td></tr>
+          <tr><th scope="row">RoboCasa<small>9 kitchen tasks</small></th><td>59.62%<small>PPO+prior</small></td><td>72.36%</td><td>+21.4%</td></tr>
+        </tbody>
+      </table>
+      <div class="ablation">
+        <h3>What does controller learning add?</h3>
+        <p>On a six-task Minecraft subset, a revisable skill tree with frozen controllers succeeds <strong>56.8%</strong> of the time. Training the controllers raises success to <strong>67.7%</strong>, a gain of 10.9 percentage points. <a href="CoGrow.pdf#page=10">See the ablation study</a></p>
+      </div>
+    </section>
+
+    <section class="tint" id="citation" aria-labelledby="cite-title">
+      <div class="shell section">
+        <div class="cite-heading">
+          <h2 id="cite-title">Citation</h2>
+          <button type="button" class="button copy" id="copy">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></svg>
+            <span aria-live="polite">Copy BibTeX</span>
+          </button>
+        </div>
+        <pre><code id="bibtex">@misc{he2026cogrow,
+  title  = {{CoGrow}: Agentic Co-Evolution for Mastering Long-Horizon Tasks},
+  author = {He, Kaichen and Cao, Siyuan and Wang, Zihao and Liang, Yitao
+            and Zheng, Zilong and Zhong, Yiwu},
+  year   = {2026},
+  url    = {https://pku-value-lab.github.io/CoGrow-homepage/}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="shell">
+    <a class="brand" href="#top"><img src="assets/sprout.svg" alt="" width="29" height="29">CoGrow</a>
+    <a href="https://github.com/PKU-VaLuE-Lab/CoGrow-homepage">Project materials on GitHub</a>
+  </footer>
+  <dialog id="lightbox" aria-label="Full-size method illustration">
+    <button type="button" aria-label="Close illustration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+    <img alt="">
+  </dialog>
+</body>
+</html>
