@@ -86,7 +86,6 @@ sup { color: #225e9b; font-size: .68em; line-height: 0; font-weight: 650; margin
   transition: transform .18s, box-shadow .18s, background .18s;
 }
 .button:hover { transform: translateY(-2px); background: white; box-shadow: 0 5px 15px #12376420; }
-.repo small { color: var(--muted); font-size: .76em; font-weight: 550; }
 .primary { background: #125cc9; border-color: #125cc9; color: #fff; }
 .primary:hover { background: #0b4aa9; }
 h2 { line-height: 1.16; font-weight: 740; letter-spacing: -.047em; font-size: clamp(2rem, 3.1vw, 2.75rem); text-wrap: balance; }
