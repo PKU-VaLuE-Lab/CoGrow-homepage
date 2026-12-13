@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00.430 --> 00:06.808
+CoGrow is an agentic framework in which the planner and controller co-evolve through closed-loop task execution.
+
+00:08.230 --> 00:14.321
+The planner is an executable harness that uses a pretrained model to organize skills and select the next one.
+
+00:14.701 --> 00:21.103
+The controller is an action policy. It uses the skill instruction and its observations to act in the environment.
+
+00:22.480 --> 00:26.821
+A robot-use agent may know where to store a mug and still struggle to grasp it.
+
+00:27.201 --> 00:32.038
+Revising the plan or training the controller alone can leave this mismatch unresolved.
+
+00:33.380 --> 00:37.782
+Consider mining a diamond in Craftax. The planner calls for an iron pickaxe.
+
+00:38.162 --> 00:42.098
+The forging controller has to make that tool for the rest of the plan to work.
+
+00:43.430 --> 00:50.536
+CoGrow starts with a complete task attempt. Execution feedback identifies the bottleneck skill that holds up the task.
+
+00:50.916 --> 00:55.566
+Targeted online reinforcement learning trains the controller responsible for that skill.
+
+00:56.930 --> 01:02.275
+When local learning plateaus and failures persist, the planner revises the procedure at that bottleneck.
+
+01:02.655 --> 01:10.464
+Here the planner separates exploration from combat. The affected controllers learn the revised skills, and fresh episodes test the new agent.
+
+01:11.830 --> 01:13.986
+Figure two follows that loop in training.
+
+01:14.366 --> 01:22.870
+PPO trains the bottleneck policy from states the agent actually visits. Full-task rollouts refresh those states as the policies improve.
+
+01:24.230 --> 01:28.937
+The planner can keep a skill, specify a sequence, or route to different skills by context.
+
+01:29.317 --> 01:34.232
+Here, a revision gives grasping the mug and placing it on the shelf separate training objectives.
+
+01:35.580 --> 01:39.125
+CoGrow adapts the affected controllers on a copy of the agent.
+
+01:39.505 --> 01:46.448
+It tests both planner-controller pairs from matched fresh starts. Full-task performance and earlier revisions guide which pair to keep.
+
+01:47.780 --> 01:55.846
+Relative to the strongest baselines, success improves by nine point three percent in Minecraft and seventy-six point nine percent in Craftax.
+
+01:56.226 --> 02:01.844
+Across nine RoboCasa tasks, final training success improves by twenty-one point four percent.
+
+02:03.180 --> 02:09.632
+On six Minecraft tasks, a revisable tree with frozen controllers succeeds fifty-six point eight percent of the time.
+
+02:10.012 --> 02:16.897
+Training the controllers brings success to sixty-seven point seven percent. The following rollouts show how the procedures evolve.
