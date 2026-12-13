@@ -1,36 +1,36 @@
 WEBVTT
 
-00:00.430 --> 00:06.808
+00:00.430 --> 00:06.798
 CoGrow is an agentic framework in which the planner and controller co-evolve through closed-loop task execution.
 
-00:08.230 --> 00:14.321
-The planner is an executable harness that uses a pretrained model to organize skills and select the next one.
+00:08.180 --> 00:16.394
+In computer-use, model-use, and robot-use agents, large pretrained models organize and invoke specialized models, programs, and tools.
 
-00:14.701 --> 00:21.103
-The controller is an action policy. It uses the skill instruction and its observations to act in the environment.
+00:16.774 --> 00:21.122
+A high-level planner selects the next skill, and a low-level controller executes it.
 
-00:22.480 --> 00:26.821
-A robot-use agent may know where to store a mug and still struggle to grasp it.
+00:22.530 --> 00:26.628
+In long-horizon tasks, one failed skill can derail the entire plan.
 
-00:27.201 --> 00:32.038
-Revising the plan or training the controller alone can leave this mismatch unresolved.
+00:27.008 --> 00:32.727
+Improving either side alone can leave a gap between what the planner asks for and what the controller can do.
 
-00:33.380 --> 00:37.782
+00:34.080 --> 00:38.463
 Consider mining a diamond in Craftax. The planner calls for an iron pickaxe.
 
-00:38.162 --> 00:42.098
+00:38.843 --> 00:42.765
 The forging controller has to make that tool for the rest of the plan to work.
 
-00:43.430 --> 00:50.536
-CoGrow starts with a complete task attempt. Execution feedback identifies the bottleneck skill that holds up the task.
+00:44.130 --> 00:50.572
+CoGrow organizes skills in an executable tree. A full task attempt reveals which skill holds up progress.
 
-00:50.916 --> 00:55.566
+00:50.952 --> 00:55.604
 Targeted online reinforcement learning trains the controller responsible for that skill.
 
-00:56.930 --> 01:02.275
+00:56.980 --> 01:02.310
 When local learning plateaus and failures persist, the planner revises the procedure at that bottleneck.
 
-01:02.655 --> 01:10.464
+01:02.690 --> 01:10.494
 Here the planner separates exploration from combat. The affected controllers learn the revised skills, and fresh episodes test the new agent.
 
 01:11.830 --> 01:13.986

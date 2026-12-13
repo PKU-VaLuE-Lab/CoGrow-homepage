@@ -143,6 +143,7 @@ details p { margin-top: 8px; }
 .section { padding-block: clamp(62px, 6.1vw, 92px); }
 .tint { background: var(--soft); }
 .lead { font-size: clamp(1.09rem, 1.4vw, 1.24rem); line-height: 1.65; color: var(--muted); margin-top: 20px; max-width: 940px; text-wrap: pretty; }
+.lead + .lead { margin-top: 13px; }
 .method-grid { display: grid; grid-template-columns: minmax(295px, .92fr) minmax(0, 1.6fr); gap: clamp(32px, 4vw, 64px); align-items: center; margin-top: 38px; }
 .switch { display: inline-flex; border: 1px solid #ccdbe8; border-radius: 12px; background: white; padding: 4px; margin-bottom: 2px; }
 .switch button { padding: 8px 16px; color: var(--muted); font-weight: 620; font-size: .95rem; border-radius: 8px; }
