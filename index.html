@@ -24,8 +24,8 @@
   <link rel="icon" href="assets/sprout.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="assets/dm-sans.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/landscape.png">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="site.js?v=3"></script>
 </head>
 <body id="top">
   <header>
@@ -106,36 +106,40 @@
         <h2 id="method-title">How the planner and controller co-evolve</h2>
         <p class="lead">Computer-use, model-use, and robot-use agents show how large pretrained models can solve complex tasks by organizing and invoking specialized models, programs, and tools. A common design pairs a high-level planner that selects skills with low-level controllers that execute them.</p>
         <p class="lead">What if the planner calls for a skill its controller cannot reliably execute? CoGrow uses execution feedback to adapt the plan to the controllers’ capabilities and train the controllers on newly defined skills.</p>
-        <div class="method-grid">
+        <section class="method-grid" id="overview" aria-labelledby="overview-title">
+          <h3 id="overview-title">Overview</h3>
           <div class="method-text">
-            <div class="switch" aria-label="Method illustrations">
-              <button data-figure="overview" aria-pressed="true">Overview</button>
-              <button data-figure="method" aria-pressed="false">Skill tree edits</button>
-            </div>
-            <div id="overview-text">
-              <h3>Find the bottleneck</h3>
-              <p>In CoGrow, the planner organizes skills in an executable tree. Each controller is an action policy that follows a skill instruction. Full-task attempts reveal where progress repeatedly stops.</p>
-              <h3>Train the controller</h3>
-              <p>Online reinforcement learning with PPO lets the struggling controller practice from states the agent actually reaches.</p>
-              <h3>Revise the plan</h3>
-              <p>When progress stalls, the planner revises the tree. Controllers learn the revised skills, and fresh attempts test the new planner and controllers together.</p>
-            </div>
-            <div id="method-text" hidden>
-              <h3>One goal, two skills</h3>
-              <p>To store a mug, the agent first opens the cabinet. If it keeps failing at “put the mug inside,” the planner can split that skill into grasping the mug and placing it on the shelf.</p>
-              <h3>Choose how to proceed</h3>
-              <p><strong>Keep</strong> retains the skill. <strong>SeqAnd</strong> runs all child skills in order. <strong>Xor</strong> selects one branch based on the current situation.</p>
-              <h3>Test the change</h3>
-              <p>After adapting the affected controllers, CoGrow compares both agents on the full task from matched starting states.</p>
-            </div>
+            <h4>Find the bottleneck</h4>
+            <p>In CoGrow, the planner organizes skills in an executable tree. Each controller is an action policy that follows a skill instruction. Full-task attempts reveal where progress repeatedly stops.</p>
+            <h4>Train the controller</h4>
+            <p>Online reinforcement learning with PPO lets the struggling controller practice from states the agent actually reaches.</p>
+            <h4>Revise the plan</h4>
+            <p>When progress stalls, the planner revises the tree. Controllers learn the revised skills, and fresh attempts test the new planner and controllers together.</p>
           </div>
           <figure>
-            <a id="enlarge" href="assets/overview.png" aria-label="Enlarge the method illustration">
-              <img id="figure" src="assets/overview.png" loading="lazy" alt="An executable planner sends instructions to a controller. Bottleneck feedback guides revisions to both the procedure and the policy." width="1800" height="1060">
+            <a href="assets/overview.png" aria-label="Enlarge the overview illustration">
+              <img src="assets/overview.png" loading="lazy" alt="An executable planner sends instructions to a controller. Bottleneck feedback guides revisions to both the procedure and the policy." width="1800" height="1060">
               <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span>
             </a>
           </figure>
-        </div>
+        </section>
+        <section class="method-grid" id="skill-tree-edits" aria-labelledby="edits-title">
+          <h3 id="edits-title">Skill tree edits</h3>
+          <div class="method-text">
+            <h4>One goal, two skills</h4>
+            <p>To store a mug, the agent first opens the cabinet. If it keeps failing at “put the mug inside,” the planner can split that skill into grasping the mug and placing it on the shelf.</p>
+            <h4>Choose how to proceed</h4>
+            <p><strong>Keep</strong> retains the skill. <strong>SeqAnd</strong> runs all child skills in order. <strong>Xor</strong> selects one branch based on the current situation.</p>
+            <h4>Test the change</h4>
+            <p>After adapting the affected controllers, CoGrow compares both agents on the full task from matched starting states.</p>
+          </div>
+          <figure>
+            <a href="assets/method.png" aria-label="Enlarge the skill tree edits illustration">
+              <img src="assets/method.png" loading="lazy" alt="The planner decomposes putting a mug inside a cabinet into grasping it and placing it on the shelf. Keep, SeqAnd and Xor describe the available tree edits." width="1224" height="669">
+              <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span>
+            </a>
+          </figure>
+        </section>
       </div>
     </section>
 

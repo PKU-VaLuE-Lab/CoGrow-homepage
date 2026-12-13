@@ -42,36 +42,17 @@ for (const button of chapterButtons) {
   });
 }
 
-const figure = document.querySelector('#figure');
-const figureLink = document.querySelector('#enlarge');
-const selectors = document.querySelectorAll('[data-figure]');
-const descriptions = {
-  overview: figure.alt,
-  method: 'The planner decomposes putting a mug inside a cabinet into grasping it and placing it on the shelf. Keep, SeqAnd and Xor describe the available tree edits.'
-};
-
-for (const button of selectors) {
-  button.addEventListener('click', () => {
-    const key = button.dataset.figure;
-    for (const tab of selectors) {
-      tab.setAttribute('aria-pressed', String(tab === button));
-      document.getElementById(tab.dataset.figure + '-text').hidden = tab !== button;
-    }
-    figure.src = 'assets/' + key + '.png';
-    figure.alt = descriptions[key];
-    figureLink.href = figure.src;
+const lightbox = document.querySelector('#lightbox');
+const enlarged = lightbox.querySelector('img');
+for (const link of document.querySelectorAll('.method-grid figure a')) {
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || !lightbox.showModal) return;
+    event.preventDefault();
+    enlarged.alt = link.querySelector('img').alt;
+    enlarged.src = link.href;
+    lightbox.showModal();
   });
 }
-
-const lightbox = document.querySelector('#lightbox');
-figureLink.addEventListener('click', event => {
-  if (event.ctrlKey || event.metaKey || event.shiftKey || !lightbox.showModal) return;
-  event.preventDefault();
-  const enlarged = lightbox.querySelector('img');
-  enlarged.alt = figure.alt;
-  enlarged.src = figure.src;
-  lightbox.showModal();
-});
 lightbox.querySelector('button').addEventListener('click', () => lightbox.close());
 lightbox.addEventListener('click', event => {
   if (event.target === lightbox) lightbox.close();
