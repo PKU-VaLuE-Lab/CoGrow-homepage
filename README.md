@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://pku-value-lab.github.io/CoGrow-homepage/">Project page</a> · <a href="https://pku-value-lab.github.io/CoGrow-homepage/CoGrow.pdf">Paper</a> · <a href="#demo">Demo</a> · <a href="https://pku-value-lab.github.io/CoGrow-homepage/#citation">BibTeX</a>
+  <a href="https://pku-value-lab.github.io/CoGrow-homepage/">Project page</a> · <a href="https://pku-value-lab.github.io/CoGrow-homepage/CoGrow.pdf">Paper</a> · <a href="https://github.com/PKU-VaLuE-Lab/CoGrow">Code</a> · <a href="#demo">Demo</a> · <a href="https://pku-value-lab.github.io/CoGrow-homepage/#citation">BibTeX</a>
 </p>
 
 **CoGrow** is an agentic framework in which the planner and its controllers co-evolve through closed-loop task execution. The planner organizes skills into an executable tree, and each controller maps observations and skill instructions to actions. CoGrow leverages execution feedback to guide both skill tree revisions and controller training.
@@ -48,4 +48,4 @@ On a [six-task Minecraft subset](https://pku-value-lab.github.io/CoGrow-homepage
 
 ## Code
 
-The [CoGrow code repository](https://github.com/PKU-VaLuE-Lab/CoGrow) is currently private. The [project page](https://pku-value-lab.github.io/CoGrow-homepage/), paper and video are public.
+The [CoGrow repository](https://github.com/PKU-VaLuE-Lab/CoGrow#quick-start) provides a single `run.py` entry point for Minecraft, Craftax, RoboCasa, and Language Table. The [experiment guide](https://github.com/PKU-VaLuE-Lab/CoGrow/blob/main/EXPERIMENTS.md) covers simulator setup and the paper’s evaluation protocols.
