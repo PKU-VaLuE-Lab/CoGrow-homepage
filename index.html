@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CoGrow: Agentic Co-Evolution for Mastering Long-Horizon Tasks</title>
-  <meta name="description" content="CoGrow uses execution feedback to evolve a planner’s skill tree and train its controllers together. Explore the paper and six demonstrations in Minecraft, Craftax and RoboCasa.">
+  <meta name="description" content="CoGrow leverages execution feedback to guide planner–controller co-evolution in long-horizon tasks across Minecraft, Craftax, and RoboCasa.">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="CoGrow: Agentic Co-Evolution for Mastering Long-Horizon Tasks">
-  <meta property="og:description" content="See how a planner and its controllers learn from the same execution failures in Minecraft, Craftax and RoboCasa.">
+  <meta property="og:description" content="CoGrow leverages execution feedback to guide planner–controller co-evolution in long-horizon tasks across Minecraft, Craftax, and RoboCasa.">
   <meta property="og:image" content="https://pku-value-lab.github.io/CoGrow-homepage/assets/landscape.png">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://pku-value-lab.github.io/CoGrow-homepage/">
@@ -86,7 +86,7 @@
       </div>
       <div class="guide">
         <h2 id="video-title">CoGrow in action</h2>
-        <p>CoGrow uses execution feedback to improve both the planner’s skill tree and the controllers that carry out each skill.</p>
+        <p>CoGrow leverages execution feedback to refine the planner’s skill tree and train the corresponding controllers.</p>
         <div id="chapters" aria-label="Video chapters">
           <button data-start="0" aria-current="true"><span class="marker"></span>Overview<span>0:00</span></button>
           <button data-start="71.4"><span class="marker"></span>Method &amp; results<span>1:11</span></button>
@@ -98,7 +98,7 @@
       <div class="film-notes">
         <details>
           <summary>About the rollouts</summary>
-          <p>The six examples show how task procedures change. In Minecraft, we evaluated each skill tree with a frozen STEVE-1 controller from matched starting conditions. We aligned each revision to its training frame in a separate PPO run.</p>
+          <p>The six rollouts illustrate how the skill tree evolves in each environment. In Minecraft, we evaluated each tree with a frozen STEVE-1 controller under matched initial conditions. We aligned each revision with the corresponding training frame in a separate PPO run.</p>
         </details>
         <a href="CoGrow.mp4?v=e1be4c95" download="CoGrow.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>Download video</a>
       </div>
@@ -107,17 +107,17 @@
     <section id="method" class="tint" aria-labelledby="method-title">
       <div class="shell section">
         <h2 id="method-title">How the planner and controller co-evolve</h2>
-        <p class="lead">Computer-use, model-use, and robot-use agents show how large pretrained models can solve complex tasks by organizing and invoking specialized models, programs, and tools. A common design pairs a high-level planner that selects skills with low-level controllers that execute them.</p>
-        <p class="lead">What if the planner calls for a skill its controller cannot reliably execute? CoGrow uses execution feedback to adapt the plan to the controllers’ capabilities and train the controllers on newly defined skills.</p>
+        <p class="lead">In computer-use, model-use, and robot-use agents, large pretrained models organize and invoke specialized models, programs, and tools. A high-level planner typically decomposes a task into skills, and low-level controllers translate skill instructions into actions.</p>
+        <p class="lead">The planner’s skill decomposition may not match the capabilities of its controllers. CoGrow leverages execution feedback to identify bottlenecks and guide both planner revision and controller learning.</p>
         <section class="method-grid" id="overview" aria-labelledby="overview-title">
           <h3 id="overview-title">Overview</h3>
           <div class="method-text">
-            <h4>Find the bottleneck</h4>
-            <p>In CoGrow, the planner organizes skills in an executable tree. Each controller is an action policy that follows a skill instruction. Full-task attempts reveal where progress repeatedly stops.</p>
-            <h4>Train the controller</h4>
-            <p>Online reinforcement learning with PPO lets the struggling controller practice from states the agent actually reaches.</p>
-            <h4>Revise the plan</h4>
-            <p>When progress stalls, the planner revises the tree. Controllers learn the revised skills, and fresh attempts test the new planner and controllers together.</p>
+            <h4>Bottleneck identification</h4>
+            <p>The planner organizes skills into an executable tree. Full-task rollouts reveal which skills or transitions between skills limit task completion.</p>
+            <h4>Controller learning</h4>
+            <p>CoGrow trains the corresponding controller with online PPO. Training starts from states recorded at skill entry during full-task rollouts.</p>
+            <h4>Planner evolution</h4>
+            <p>When local learning plateaus and failures persist, the planner revises the skill tree. The revised skills define new learning objectives for the affected controllers.</p>
           </div>
           <figure>
             <a href="assets/overview.png" aria-label="Enlarge the overview illustration">
@@ -129,12 +129,12 @@
         <section class="method-grid" id="skill-tree-edits" aria-labelledby="edits-title">
           <h3 id="edits-title">Skill tree edits</h3>
           <div class="method-text">
-            <h4>One goal, two skills</h4>
-            <p>To store a mug, the agent first opens the cabinet. If it keeps failing at “put the mug inside,” the planner can split that skill into grasping the mug and placing it on the shelf.</p>
-            <h4>Choose how to proceed</h4>
-            <p><strong>Keep</strong> retains the skill. <strong>SeqAnd</strong> runs all child skills in order. <strong>Xor</strong> selects one branch based on the current situation.</p>
-            <h4>Test the change</h4>
-            <p>After adapting the affected controllers, CoGrow compares both agents on the full task from matched starting states.</p>
+            <h4>Sequential decomposition</h4>
+            <p>The planner can decompose the task of storing a mug in an open cabinet into two skills. Grasping the mug and placing it on the shelf then become separate learning objectives.</p>
+            <h4>Tree operations</h4>
+            <p><strong>Keep</strong> preserves the current skill. <strong>SeqAnd</strong> executes all child skills in sequence. <strong>Xor</strong> selects a single branch based on the current state.</p>
+            <h4>Evaluation of revisions</h4>
+            <p>After training the affected controllers, CoGrow compares the original and revised agents on the full task from matched initial states.</p>
           </div>
           <figure>
             <a href="assets/method.png" aria-label="Enlarge the skill tree edits illustration">
@@ -158,8 +158,8 @@
         </tbody>
       </table>
       <div class="ablation">
-        <h3>What does controller learning add?</h3>
-        <p>On a six-task Minecraft subset, a revisable skill tree with frozen controllers succeeds <strong>56.8%</strong> of the time. Training the controllers raises success to <strong>67.7%</strong>, a gain of 10.9 percentage points. <a href="CoGrow.pdf#page=10">See the ablation study</a></p>
+        <h3>Contribution of controller learning</h3>
+        <p>Across six Minecraft tasks, the evolving planner achieves an average success rate of <strong>56.8%</strong> with frozen controllers. Targeted controller training raises this rate to <strong>67.7%</strong>, a gain of 10.9 percentage points. <a href="CoGrow.pdf#page=10">Ablation study</a></p>
       </div>
     </section>
 
